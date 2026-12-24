@@ -1,0 +1,10 @@
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io='IntersectionObserver'in window&&!calm?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.dataset.off)v.play().catch(()=>{});else v.pause()}),{threshold:.25}):null;
+$$('video').forEach(v=>io?io.observe(v):0);
+const s=$('.screen');if(s){const a=$('.fin',s),r=$('.raw',s),p=$('#pp');const lab=()=>p.textContent=a.paused?'Play':'Pause';
+$$('.seg button').forEach(b=>b.onclick=()=>{const raw=b.dataset.v==='raw';(raw?r:a).currentTime=(raw?a:r).currentTime;s.classList.toggle('show-raw',raw);$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+a.onplay=a.onpause=lab;lab();a.addEventListener('timeupdate',()=>{if(Math.abs(a.currentTime-r.currentTime)>.25&&!r.seeking)r.currentTime=a.currentTime});
+p.onclick=()=>{const go=a.paused;[a,r].forEach(v=>{v.dataset.off=go?'':'1';go?v.play():v.pause()})}}
+const tl=$('.tl');if(tl){const ph=$('.ph'),secs=$$('.tl a').map(a=>$(a.getAttribute('href')));const f=()=>{const y=scrollY+innerHeight*.4;let p=0;secs.forEach((e,i)=>{const t=e.getBoundingClientRect().top+scrollY,h=e.offsetHeight;if(y>=t)p=i+Math.min(1,(y-t)/h)});ph.style.left='calc('+p/secs.length*100+'% - 1px)'};let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;f()})},{passive:true});addEventListener('resize',f);f()}
+const w=$('.words');if(w){const bs=$$('button',w),out=$('#len'),st=$('.strip'),D=22.5;const draw=()=>{let cut=0,x=0,h='';bs.forEach(b=>{if(b.getAttribute('aria-pressed')==='true'){const s=+b.dataset.s,e=+b.dataset.e;cut+=e-s;if(s>x)h+='<i style="flex-grow:'+(s-x)+'"></i>';x=e}});h+='<i style="flex-grow:'+(D-x)+'"></i>';st.innerHTML=h;out.textContent=(D-cut).toFixed(1)+' seconds'};
+const set=(b,v)=>b.setAttribute('aria-pressed',v);bs.forEach(b=>b.onclick=()=>{set(b,b.getAttribute('aria-pressed')!=='true');draw()});$('#um').onclick=()=>{$$('.um',w).forEach(b=>set(b,true));draw()};$('#all').onclick=()=>{bs.forEach(b=>set(b,false));draw()};draw()}})();
