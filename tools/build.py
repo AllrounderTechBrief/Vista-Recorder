@@ -5,7 +5,7 @@ BUY={'std':'','pro':''}
 tr=json.load(open('tr.json'))
 def pic(n,alt,sizes,r,cls='shot',lazy=True,h=1000):
     return f'<img class="{cls}" src="{r}a/{n}-1600.webp" srcset="{r}a/{n}-800.webp 800w, {r}a/{n}-1600.webp 1600w" sizes="{sizes}" width="1600" height="{h}" alt="{alt}"{" loading=lazy" if lazy else ""} decoding="async">'
-def buy(k,label): return f'<a class="b b1" href="{BUY[k]}">{label}</a>' if BUY[k] else '<b>Free during beta</b>'
+def buy(k,label): return f'<a class="b b1" href="{BUY[k]}">{label}</a>' if BUY[k] else '<a class="b b1" href="mailto:feedback@thestreamic.in?subject=Vista%20Recorder%20beta">Get notified</a>'
 app=lambda n,p,u,d:{"@type":"SoftwareApplication","name":n,"operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","applicationSubCategory":"Screen recorder","url":B+u,"image":B+"a/og.png","screenshot":B+"a/edit-1600.webp","description":d,"offers":{"@type":"Offer","price":p,"priceCurrency":"EUR"}}
 def page(path,title,desc,body,ld,r):
     crumbs=[] if not path else [{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vista Recorder","item":B},{"@type":"ListItem","position":2,"name":title.split(' | ')[0],"item":B+path}]}]
